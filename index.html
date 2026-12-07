@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>وردك اليومي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f1e8;--bg2:#e9eee4;--card:#fffdf8;--ink:#23332a;--muted:#6f7d72;--green:#2f5a43;--green2:#4f7a5f;--sage:#dce8d8;--gold:#b8923c;--line:#e6e2d4;--track:#e7ebe2;--onGreen:#fff;--shadow:0 6px 20px rgba(36,59,43,.07);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121a15;--bg2:#17211b;--card:#1b2620;--ink:#e6eee8;--muted:#98a89c;--green:#8fc5a4;--green2:#6fa585;--sage:#263a2e;--gold:#d9b660;--line:#2a382f;--track:#2a382f;--onGreen:#10201a;--shadow:0 6px 20px rgba(0,0,0,.35)}}
+:root[data-theme="dark"]{--bg:#121a15;--bg2:#17211b;--card:#1b2620;--ink:#e6eee8;--muted:#98a89c;--green:#8fc5a4;--green2:#6fa585;--sage:#263a2e;--gold:#d9b660;--line:#2a382f;--track:#2a382f;--onGreen:#10201a;--shadow:0 6px 20px rgba(0,0,0,.35)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);background-image:linear-gradient(180deg,var(--bg2),var(--bg) 380px);background-repeat:no-repeat;color:var(--ink);font-family:"Cairo","Tahoma",sans-serif;line-height:1.7}
+.wrap{width:min(940px,92%);margin:auto;padding:26px 0 56px}
+header{text-align:center;padding:22px 8px 20px}
+.eyebrow{color:var(--green2);font-size:13px;letter-spacing:2px;font-weight:600}
+h1{font-family:"Amiri","Cairo",serif;font-size:clamp(40px,9vw,64px);margin:6px 0 4px;color:var(--green);font-weight:700;line-height:1.3}
+.sub{color:var(--muted);font-size:15px;margin:0}
+.verse{max-width:640px;margin:18px auto 0;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px 18px;color:var(--green);font-family:"Amiri",serif;font-size:22px;line-height:2;box-shadow:var(--shadow)}
+.verse small{display:block;font-family:"Cairo",sans-serif;color:var(--muted);font-size:12px}
+.summary{background:var(--green);color:var(--onGreen);border-radius:24px;padding:20px 22px;margin:8px 0 22px;box-shadow:var(--shadow)}
+.stats{display:flex;gap:10px;flex-wrap:wrap}
+.stat{flex:1;min-width:130px}
+.stat b{display:block;font-size:30px;font-weight:800;line-height:1.2;font-variant-numeric:tabular-nums}
+.stat span{font-size:13px;opacity:.85}
+.bar{height:9px;background:rgba(255,255,255,.25);border-radius:20px;overflow:hidden;margin-top:14px}
+.bar i{display:block;height:100%;width:0;background:var(--gold);border-radius:20px;transition:width .25s}
+.hint{font-size:12px;opacity:.8;margin-top:7px}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:6px 2px 14px;flex-wrap:wrap}
+.toolbar h2{margin:0;font-size:20px;color:var(--green);font-weight:800}
+.tools{display:flex;gap:8px}
+.btn{font:inherit;font-size:13px;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--green);border-radius:12px;padding:8px 14px}
+.btn.warn{background:#a94b4b;border-color:#a94b4b;color:#fff}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:14px;min-width:0;transition:border-color .2s,background .2s}
+.card.done{border-color:var(--green2);background:linear-gradient(0deg,var(--sage),var(--card) 70%)}
+.head{display:flex;gap:11px;align-items:flex-start}
+.num{width:30px;height:30px;border-radius:50%;background:var(--sage);color:var(--green);display:grid;place-items:center;font-weight:800;font-size:14px;flex:none;margin-top:2px}
+.txt{font-family:"Amiri","Cairo",serif;font-size:21px;line-height:1.95;color:var(--ink);flex:1;font-weight:700}
+.txt.long{font-size:18px;font-weight:400}
+.row{display:flex;align-items:center;gap:14px;margin-top:auto}
+.ring{position:relative;width:76px;height:76px;flex:none}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:7;stroke-linecap:round}
+.ring .t{stroke:var(--track)}.ring .p{stroke:var(--green2);transition:stroke-dashoffset .2s}
+.card.done .ring .p{stroke:var(--gold)}
+.ring .c{position:absolute;inset:0;display:grid;place-items:center;text-align:center;font-weight:800;font-size:20px;color:var(--green);font-variant-numeric:tabular-nums;line-height:1}
+.ring .c small{display:block;font-size:11px;color:var(--muted);font-weight:400;margin-top:3px}
+.tap{flex:1;border:0;cursor:pointer;font:inherit;font-weight:800;font-size:17px;background:var(--green);color:var(--onGreen);border-radius:16px;padding:18px 10px;touch-action:manipulation;user-select:none;-webkit-user-select:none;transition:transform .08s}
+.tap:active{transform:scale(.96)}
+.reset{border:0;background:transparent;color:var(--muted);cursor:pointer;font:inherit;font-size:12px;padding:6px 2px;align-self:flex-start}
+.foot{text-align:center;color:var(--muted);font-size:14px;margin-top:34px;line-height:2}
+.foot b{display:block;font-family:"Amiri",serif;color:var(--green);font-size:21px;font-weight:700}
+@media(max-width:620px){.wrap{width:94%;padding-top:12px}.grid{grid-template-columns:1fr}.verse{font-size:19px}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<header>
+  <div class="eyebrow">مساحة صغيرة لذكر الله</div>
+  <h1>وردك اليومي</h1>
+  <p class="sub">خُذ من يومك لحظات تملأ قلبك طمأنينة</p>
+  <div class="verse">﴿ أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ ﴾<small>سورة الرعد · ٢٨</small></div>
+</header>
+
+<section class="summary" aria-live="polite">
+  <div class="stats">
+    <div class="stat"><b id="total">٠</b><span>إجمالي التسبيحات</span></div>
+    <div class="stat"><b id="cycles">٠</b><span>دورة مكتملة</span></div>
+    <div class="stat"><b id="done">٠</b><span>أذكار مكتملة في هذه الدورة</span></div>
+  </div>
+  <div class="bar"><i id="bar"></i></div>
+  <div class="hint" id="hint"></div>
+</section>
+
+<div class="toolbar">
+  <h2>أذكار الورد · ١٩ ذكرًا</h2>
+  <div class="tools">
+    <button class="btn" id="theme" type="button">الوضع الليلي</button>
+    <button class="btn" id="resetAll" type="button">تصفير الكل</button>
+  </div>
+</div>
+
+<section class="grid" id="cards"></section>
+
+<footer class="foot">
+  <b>﴿ وَالذَّاكِرِينَ اللَّهَ كَثِيرًا وَالذَّاكِرَاتِ ﴾</b>
+  أعدَّ الله لهم مغفرةً وأجرًا عظيمًا
+  <div>اللهم أعنّا على ذكرك وشكرك وحسن عبادتك 🤍</div>
+</footer>
+</main>
+
+<script>
+const adhkar=[
+"الاستغفار",
+"سبحان الله وبحمده",
+"سبحان الله وبحمده، سبحان الله العظيم",
+"سبحان الله العظيم وبحمده",
+"سبحان الله",
+"الحمد لله",
+"لا إله إلا الله",
+"الله أكبر",
+"لا حول ولا قوة إلا بالله العلي العظيم",
+"لا إله إلا الله وحده لا شريك له، له الملك وله الحمد، وهو على كل شيء قدير",
+"الصلاة على النبي",
+"يا ذا الجلال والإكرام",
+"الله الله ربي لا أشرك به شيئًا",
+"حسبنا الله سيؤتينا الله من فضله إنا إلى الله راغبون",
+"وأفوض أمري إلى الله إن الله بصير بالعباد",
+"يا حي يا قيوم برحمتك أستغيث، أصلح لي شأني كله، ولا تكلني إلى نفسي طرفة عين",
+"سبحانك اللهم وبحمدك، أشهد أن لا إله إلا أنت، أستغفرك وأتوب إليك",
+"سبحان الله والحمد لله ولا إله إلا الله والله أكبر",
+"الصلاة الإبراهيمية: اللهم صلِّ على محمد وعلى آل محمد كما صليت على إبراهيم وعلى آل إبراهيم إنك حميد مجيد، اللهم بارك على محمد وعلى آل محمد كما باركت على إبراهيم وعلى آل إبراهيم إنك حميد مجيد"
+];
+const KEY="daily-wird-progress-v2", TKEY="daily-wird-theme";
+const C=2*Math.PI*32;
+const nf=new Intl.NumberFormat("ar-EG");
+const d=n=>nf.format(n);
+const $=id=>document.getElementById(id);
+let data={};
+try{data=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){data={}}
+adhkar.forEach((_,i)=>{
+  const o=data[i]||{};
+  data[i]={count:Math.max(0,Number(o.count)||0),total:Math.max(0,Number(o.total)||0),target:i<14?100:33};
+  if(data[i].count>=data[i].target)data[i].count=0;
+});
+function save(){try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){}}
+function buzz(p){try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}}
+
+function summary(){
+  const total=adhkar.reduce((s,_,i)=>s+data[i].total,0);
+  const cycles=adhkar.reduce((s,_,i)=>s+Math.floor(data[i].total/data[i].target),0);
+  const done=adhkar.filter((_,i)=>data[i].count===0&&data[i].total>0&&data[i].total%data[i].target===0).length;
+  $("total").textContent=d(total);
+  $("cycles").textContent=d(cycles);
+  $("done").textContent=d(done);
+  $("bar").style.width=((total%1000)/10)+"%";
+  $("hint").textContent="باقي "+d(1000-(total%1000))+" تسبيحة على الألف التالية";
+}
+function cardHTML(z,i){
+  const t=data[i].target;
+  return `<article class="card" id="card${i}">
+  <div class="head"><span class="num">${d(i+1)}</span><div class="txt${z.length>90?" long":""}">${z}</div></div>
+  <div class="row">
+    <div class="ring"><svg viewBox="0 0 76 76"><circle class="t" cx="38" cy="38" r="32"/><circle class="p" id="p${i}" cx="38" cy="38" r="32" stroke-dasharray="${C}" stroke-dashoffset="${C}"/></svg>
+    <div class="c"><div><span id="n${i}">٠</span><small>من ${d(t)}</small></div></div></div>
+    <button class="tap" type="button" data-add="${i}" aria-label="تسبيح: ${z.slice(0,40)}">سبّح +</button>
+  </div>
+  <button class="reset" type="button" data-reset="${i}">إعادة العدّاد</button>
+</article>`;
+}
+function paint(i,justDone){
+  const t=data[i].target,c=data[i].count;
+  $("n"+i).textContent=d(c);
+  $("p"+i).style.strokeDashoffset=C*(1-c/t);
+  $("card"+i).classList.toggle("done",!!justDone);
+}
+function render(){
+  $("cards").innerHTML=adhkar.map(cardHTML).join("");
+  adhkar.forEach((_,i)=>paint(i,false));
+  summary();
+}
+document.addEventListener("click",e=>{
+  const a=e.target.closest("[data-add]");
+  if(a){
+    const i=+a.dataset.add,o=data[i];
+    o.total++;
+    const wrapped=o.count+1>=o.target;
+    o.count=wrapped?0:o.count+1;
+    if(wrapped){
+      $("n"+i).textContent=d(o.target);
+      $("p"+i).style.strokeDashoffset=0;
+      $("card"+i).classList.add("done");
+      buzz([30,40,30]);
+      setTimeout(()=>paint(i,true),350);
+    }else{paint(i,false);buzz(8)}
+    save();summary();return;
+  }
+  const r=e.target.closest("[data-reset]");
+  if(r){const i=+r.dataset.reset;data[i].count=0;paint(i,false);save();summary()}
+});
+let armed=false,timer;
+$("resetAll").addEventListener("click",function(){
+  if(!armed){armed=true;this.textContent="اضغط للتأكيد";this.classList.add("warn");timer=setTimeout(off,3500);return}
+  adhkar.forEach((_,i)=>{data[i].count=0;data[i].total=0});
+  save();render();off();
+});
+function off(){armed=false;clearTimeout(timer);const b=$("resetAll");b.textContent="تصفير الكل";b.classList.remove("warn")}
+
+function applyTheme(t){
+  if(t)document.documentElement.setAttribute("data-theme",t);else document.documentElement.removeAttribute("data-theme");
+  const dark=t?t==="dark":matchMedia("(prefers-color-scheme: dark)").matches;
+  $("theme").textContent=dark?"الوضع النهاري":"الوضع الليلي";
+}
+let theme=null;
+try{theme=localStorage.getItem(TKEY)}catch(e){}
+applyTheme(theme);
+$("theme").addEventListener("click",()=>{
+  const dark=document.documentElement.getAttribute("data-theme")?document.documentElement.getAttribute("data-theme")==="dark":matchMedia("(prefers-color-scheme: dark)").matches;
+  theme=dark?"light":"dark";
+  try{localStorage.setItem(TKEY,theme)}catch(e){}
+  applyTheme(theme);
+});
+render();
+</script>
+</body>
+</html>
